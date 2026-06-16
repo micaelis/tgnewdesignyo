@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Event · Tournament Guru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #f8fafc; }
+  body {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #0f172a;
+  }
+  h1, h2, h3 { font-family: 'Bricolage Grotesque', 'Inter', sans-serif; margin: 0; }
+  a { color: inherit; }
+  button { font-family: inherit; }
+
+  body::-webkit-scrollbar { width: 12px; }
+  body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; border: 3px solid #f8fafc; }
+
+  .ev-btn-primary {
+    background: #0f172a; color: #fff; border: 0;
+    padding: 12px 18px; border-radius: 12px;
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    transition: background .15s;
+  }
+  .ev-btn-primary:hover { background: #1e293b; }
+
+  .ev-btn-ghost {
+    background: #fff; color: #0f172a; border: 1px solid #e2e8f0;
+    padding: 11px 16px; border-radius: 12px;
+    font-size: 13.5px; font-weight: 600; cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .ev-btn-ghost:hover { border-color: #94a3b8; background: #f8fafc; }
+
+  /* Hero media gallery — large tile + 2×2 grid, Airbnb-style */
+  .ev-gallery {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 206px 206px;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .ev-gallery-tile {
+    position: relative;
+    border: 0; padding: 0; margin: 0;
+    border-radius: 14px; overflow: hidden;
+    cursor: pointer; background: #eef2f7;
+    transition: filter .15s;
+  }
+  .ev-gallery-tile:first-child { grid-row: 1 / 3; }
+  .ev-gallery-tile:hover { filter: brightness(.93); }
+  .ev-gallery-more {
+    position: absolute; right: 14px; bottom: 14px; z-index: 2;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; color: #0f172a; border: 1px solid #0f172a;
+    padding: 9px 14px; border-radius: 10px;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15,23,42,.18);
+  }
+  .ev-gallery-more:hover { background: #f8fafc; }
+
+  .ev-contact-row span:last-child span:last-child { transition: color .15s; }
+  .ev-contact-row:hover span:last-child span:last-child { color: #dc2626; }
+
+  .ev-milestone { border-radius: 12px; transition: background .12s; }
+  .ev-milestone:hover { background: #f8fafc; }
+
+  .ev-fact:hover { background: #f8fafc; }
+
+  /* Venue map (Leaflet, same basemap as the landing page) */
+  .ev-map { height: 340px; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; background: #e8eef3; }
+  .ev-map .leaflet-container { height: 100%; width: 100%; font: inherit; background: #e8eef3; }
+  .ev-venue-pin { background: transparent; border: 0; }
+  .leaflet-control-attribution { font-size: 10px; }
+  @media (max-width: 760px) {
+    .ev-gallery { grid-template-columns: 1fr; grid-template-rows: 300px; }
+    .ev-gallery-tile:not(:first-child) { display: none; }
+    .ev-gallery-tile:first-child { grid-row: auto; }
+  }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <script src="data.js?v=4"></script>
+  <script type="text/babel" src="card-art.jsx?v=4"></script>
+  <script type="text/babel" src="event.jsx?v=11"></script>
+</body>
+</html>
